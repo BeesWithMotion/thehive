@@ -22,6 +22,13 @@ public class TrafficLogger extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getRequestURI();
+
+        return !path.startsWith("/api/") && !path.startsWith("/images/");
+    }
+
+    @Override
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,
@@ -35,7 +42,7 @@ public class TrafficLogger extends OncePerRequestFilter {
             String query = request.getQueryString();
             String userAgent = request.getHeader("User-Agent");
             String referrer = request.getHeader("Referer");
-            String ipAddress = request.getRemoteAddr();
+            String ipAddress = getClientIpAddress(request);
             int status = response.getStatus();
 
             TrafficLoggerMessage message = new TrafficLoggerMessage(
@@ -55,5 +62,21 @@ public class TrafficLogger extends OncePerRequestFilter {
                     message
             );
         }
+    }
+
+    private String getClientIpAddress(HttpServletRequest request) {
+        String forwardedFor = request.getHeader("X-Forwarded-For");
+
+        if(forwardedFor != null & !forwardedFor.isBlank()) {
+            return forwardedFor.split(",")[0].trim();
+        }
+
+        String realIp = request.getHeader("X-Real-IP");
+
+        if(realIp != null && !realIp.isBlank()) {
+            return realIp;
+        }
+
+        return request.getRemoteAddr();
     }
 }
