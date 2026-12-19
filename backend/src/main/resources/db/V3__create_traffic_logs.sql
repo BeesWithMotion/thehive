@@ -11,5 +11,5 @@ CREATE TABLE traffic_logs (
 );
 
 CREATE INDEX idx_traffic_logs_timestamp ON traffic_logs (timestamp);
-CREATE INDEX idx_traffic_logs_path ON traffic_logs (path);
+CREATE INDEX idx_traffic_logs_path ON traffic_logs (path(255));
 CREATE INDEX idx_traffic_logs_status ON traffic_logs (status);
