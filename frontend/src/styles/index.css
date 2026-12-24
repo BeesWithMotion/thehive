@@ -91,6 +91,57 @@ h2 {
     font-size: 20px;
   }
 }
+
+.board-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  text-align: left;
+  border-top: 1px solid var(--border);
+}
+
+.board-card__image {
+  width: 128px;
+  height: 128px;
+  flex: 0 0 128px;
+  object-fit: contain;
+}
+
+.board-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.board-card__title {
+  font-size: 32px;
+  margin: 0;
+}
+
+.board-card__title a {
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.board-card__title a:hover {
+  text-decoration: underline;
+}
+
+.board-card__description {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .board-card {
+    align-items: flex-start;
+  }
+
+  .board-card__title {
+    font-size: 24px;
+  }
+}
+
 p {
   margin: 0;
 }

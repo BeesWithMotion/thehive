@@ -7,14 +7,26 @@ type BoardCardProps = {
 
 export function BoardCard({ board }: BoardCardProps) {
     return (
-        <article key={board.boardId}>
-            <div style={{display: "flex", alignItems: "baseLine", justifyContent: "center", gap: "0.5rem"}}>
-                <h2>
-                    <Link to={`/boards/${board.boardAbbreviation}`}>/{board.boardAbbreviation}/</Link>
+        <article className="board-card" key={board.boardId}>
+            <img
+                className={"board-card__image"}
+                src={"/bee.svg"}
+                alt={""}
+                width={128}
+                height={128}
+                />
+
+            <div className={"board-card__details"}>
+                <h2 className={"board-card__title"}>
+                    <Link to={`/boards/${board.boardAbbreviation}`}>
+                        {board.boardName}
+                    </Link>
                 </h2>
-                <h3>{board.boardName}</h3>
+
+                <p className={"board-card__description"}>
+                    {board.boardDescription}
+                </p>
             </div>
-            <p>{board.boardDescription}</p>
         </article>
     )
 }

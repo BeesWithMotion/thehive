@@ -67,7 +67,7 @@ public class TrafficLogger extends OncePerRequestFilter {
     private String getClientIpAddress(HttpServletRequest request) {
         String forwardedFor = request.getHeader("X-Forwarded-For");
 
-        if(forwardedFor != null & !forwardedFor.isBlank()) {
+        if(forwardedFor != null && !forwardedFor.isBlank()) {
             return forwardedFor.split(",")[0].trim();
         }
 
