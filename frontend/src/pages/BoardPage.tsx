@@ -66,7 +66,7 @@ export function BoardPage() {
             </nav>
 
             <header>
-                <h1>/{board.boardAbbreviation}/ - {board.boardName}</h1>
+                <h1>{board.boardName}</h1>
                 <p>{board.boardDescription}</p>
             </header>
 

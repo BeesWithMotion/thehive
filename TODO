@@ -1,1 +1,3 @@
-Suppress RabbitMQ info logs, same with Spring
+// TODO
+
+* There may be issues with auth tokens expiring and not being invalidated after a 403.
