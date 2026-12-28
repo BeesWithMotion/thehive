@@ -10,6 +10,7 @@ export function CreateThreadPage() {
 
     const [threadTitle, setThreadTitle] = useState("");
     const [threadDescription, setThreadDescription] = useState("");
+    const [imageFile, setImageFile] = useState<File | null>(null);
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -26,10 +27,14 @@ export function CreateThreadPage() {
         setErrorMessage(null);
 
         try {
-            const createdThread = await createThread(boardAbbreviation, {
-                threadTitle,
-                threadDescription,
-            });
+            const createdThread = await createThread(
+                boardAbbreviation,
+                {
+                    threadTitle,
+                    threadDescription,
+                },
+                imageFile
+            );
 
             navigate(`/boards/${createdThread.boardAbbreviation}/threads/${createdThread.threadId}`);
         } catch (error) {
@@ -77,6 +82,19 @@ export function CreateThreadPage() {
                             name="threadDescription"
                             value={threadDescription}
                             onChange={(event) => setThreadDescription(event.target.value)}
+                        />
+                    </div>
+
+                    <div>
+                        <label htmlFor="threadImage">Image</label>
+                        <input
+                            id="threadImage"
+                            name="threadImage"
+                            type="file"
+                            accept="image/jpeg,image/png,image/gif,image/webp"
+                            onChange={(event) => {
+                                setImageFile(event.target.files?.[0] ?? null);
+                            }}
                         />
                     </div>
 

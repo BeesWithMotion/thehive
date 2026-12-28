@@ -10,5 +10,6 @@ public record PostResponse(
         String postContent,
         String postAuthor,
         LocalDateTime postDate,
-        ImageResponse image
+        ImageResponse image,
+        boolean originPost
 ) {}

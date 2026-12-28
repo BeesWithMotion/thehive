@@ -16,6 +16,7 @@ public class Post {
     private String postContent;
     private String postAuthor;
     private LocalDateTime postDate;
+    private boolean originPost;
 
     public Post() {}
 
@@ -39,6 +40,8 @@ public class Post {
         return postDate;
     }
 
+    public boolean isOriginPost() {return originPost;}
+
     public void setThreadId(Long threadId) {
         this.threadId = threadId;
     }
@@ -53,5 +56,9 @@ public class Post {
 
     public void setPostDate(LocalDateTime postDate) {
         this.postDate = postDate;
+    }
+
+    public void setOriginPost(boolean originPost) {
+        this.originPost = originPost;
     }
 }
