@@ -1,13 +1,27 @@
-import {apiGet, apiPost} from "./client";
+import {apiGet, apiPostFormData} from "./client";
 import type { CreateThreadRequest, Thread } from "../types/thread";
 
 export function createThread(
     boardAbbreviation: string,
-    request: CreateThreadRequest
+    request: CreateThreadRequest,
+    image?: File | null
 ) {
-    return apiPost<Thread, CreateThreadRequest>(
+    const formData = new FormData();
+
+    formData.append(
+        "thread",
+        new Blob([JSON.stringify(request)], {
+            type: "application/json",
+        })
+    );
+
+    if (image) {
+        formData.append("image", image);
+    }
+
+    return apiPostFormData<Thread>(
         `/api/boards/${boardAbbreviation}/threads`,
-        request,
+        formData,
     );
 }
 

@@ -69,6 +69,7 @@ public class PostService {
         post.setPostContent(request.postContent());
         post.setPostAuthor(author);
         post.setPostDate(LocalDateTime.now());
+        post.setOriginPost(false);
 
         Post savedPost = postRepository.save(post);
 
@@ -79,10 +80,10 @@ public class PostService {
     private PostResponse toResponse(Post post) {
         ImageResponse imageResponse = imageService.getImageResponseByPostId(post.getPostId());
 
-        return new PostResponse(post.getPostId(), post.getThreadId(), post.getPostContent(), post.getPostAuthor(), post.getPostDate(), imageResponse);
+        return new PostResponse(post.getPostId(), post.getThreadId(), post.getPostContent(), post.getPostAuthor(), post.getPostDate(), imageResponse, post.isOriginPost());
     }
 
     private PostResponse toResponse(Post post, ImageResponse image) {
-        return new PostResponse(post.getPostId(), post.getThreadId(), post.getPostContent(), post.getPostAuthor(), post.getPostDate(), image);
+        return new PostResponse(post.getPostId(), post.getThreadId(), post.getPostContent(), post.getPostAuthor(), post.getPostDate(), image, post.isOriginPost());
     }
 }

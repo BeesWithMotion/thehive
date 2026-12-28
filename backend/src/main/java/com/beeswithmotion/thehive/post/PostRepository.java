@@ -10,4 +10,6 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     List<Post> findByThreadId(Long threadId);
 
     List<Post> findByPostAuthor(String postAuthor);
+
+    Post findByThreadIdAndOriginPostTrue(Long threadId);
 }
