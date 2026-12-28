@@ -4,6 +4,14 @@ export const api = axios.create({
     baseURL: "/api",
 });
 
+function handleUnauthorized(status: number): void {
+    if (status === 401 || status === 403) {
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("username");
+        window.location.href = "/login";
+    }
+}
+
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem("authToken");
 
@@ -13,6 +21,19 @@ api.interceptors.request.use((config) => {
 
     return config;
 });
+
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        const status = error.response?.status;
+
+        if(status) {
+            handleUnauthorized(status);
+        }
+
+        return Promise.reject(error);
+    }
+)
 
 function getAuthHeaders(): HeadersInit {
     const token = localStorage.getItem("authToken");
